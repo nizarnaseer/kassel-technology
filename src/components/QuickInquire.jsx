@@ -11,6 +11,7 @@ export default function QuickInquire({ addMessage, isToastActive }) {
     message: ''
   });
   const [inputValue, setInputValue] = useState('');
+  const [isSending, setIsSending] = useState(false);
   const [chatLog, setChatLog] = useState([
     { sender: 'bot', text: 'System diagnostics online. Welcome to Kassel Quick Link.' },
     { sender: 'bot', text: 'Please enter your name to initiate session.' }
@@ -33,8 +34,9 @@ export default function QuickInquire({ addMessage, isToastActive }) {
     return isEmail || digits.length >= 8;
   };
 
-  const handleSend = (e) => {
+  const handleSend = async (e) => {
     if (e) e.preventDefault();
+    if (isSending) return;
     const cleanVal = inputValue.trim();
     if (!cleanVal) return;
 
@@ -80,8 +82,9 @@ export default function QuickInquire({ addMessage, isToastActive }) {
 
       const finalMsg = cleanVal;
       setFormData(prev => ({ ...prev, message: finalMsg }));
+      setIsSending(true);
+      setChatLog(prev => [...prev, { sender: 'bot', text: 'Transmitting telemetry payload...' }]);
 
-      // Complete and submit
       const newInquiry = {
         id: 'msg-' + Date.now(),
         name: formData.name,
@@ -94,14 +97,44 @@ export default function QuickInquire({ addMessage, isToastActive }) {
         read: false
       };
 
-      sessionStorage.setItem(QUICK_LAST_SUBMIT_KEY, String(Date.now()));
-      addMessage(newInquiry);
+      let emailOk = false;
+      try {
+        const res = await fetch('https://formspree.io/f/mjgqwear', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: newInquiry.name,
+            company: newInquiry.company,
+            email: newInquiry.email || 'no-email-provided@kasseltech.com',
+            phone: newInquiry.phone || 'Not provided',
+            subject: `[Quick Link] ${newInquiry.subject}`,
+            message: newInquiry.message
+          })
+        });
+        emailOk = res.ok;
+      } catch (err) {
+        console.error('Quick Link Formspree error:', err);
+      }
 
+      sessionStorage.setItem(QUICK_LAST_SUBMIT_KEY, String(Date.now()));
+      try {
+        await addMessage(newInquiry);
+      } catch (dbErr) {
+        console.error('Quick Link DB log error:', dbErr);
+      }
+
+      setIsSending(false);
       setChatLog(prev => [
         ...prev,
-        { sender: 'bot', text: 'Processing telemetry payload...' },
-        { sender: 'bot', text: 'Secure transmission success! Connection established.' },
-        { sender: 'bot', text: 'Kassel engineering response team has been paged. We will contact you shortly.' }
+        {
+          sender: 'bot',
+          text: emailOk
+            ? 'Secure transmission success! Kassel engineering team has been notified via email and console.'
+            : 'Saved to console, but email relay failed. For urgent help please call/WhatsApp +60 14-400 3060.'
+        }
       ]);
       setStep(4);
     }

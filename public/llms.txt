@@ -25,6 +25,7 @@
 - [Palletizing Machine for Glass Jar Products (FMCG / Food & Beverage)](https://www.kasseltech.com/projects/palletizing-machine-for-glass-jar-products): Automated robotic & gantry palletizing system integration with PLC & HMI control.
 - [Pump House Automation System / Rumah Pump (Water & Utilities SCADA)](https://www.kasseltech.com/projects/pump-house-automation-system-rumah-pump): Centralized PLC, VFD, and SCADA telemetry automation for industrial water pump stations.
 - [Compactor Machine for Paper Waste (Industrial Machinery Automation)](https://www.kasseltech.com/projects/compactor-machine-for-paper-waste): Heavy-duty hydraulic compactor PLC control system and custom electrical panel fabrication.
+- [Modbus Protocol Gateway / Prolink 23 (Embedded & Gateways)](https://www.kasseltech.com/projects/modbus-protocol-gateway-prolink-23): Custom industrial Modbus RTU (FC23) protocol gateway bridging specialized battery charger telemetry with Siemens, Omron, and IDEC PLCs.
 
 ## Locations & Regional Coverage Across Malaysia
 - **Selangor & Kuala Lumpur (Central)**: Ampang, Shah Alam, Klang, Petaling Jaya, Subang Jaya, Puchong, Rawang, Kajang, Bangi, Cyberjaya, Kuala Lumpur, Putrajaya.

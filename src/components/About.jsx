@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, Target, Sparkles, Users, Award, Shield, MessageSquare, ChevronDown, Check } from 'lucide-react';
+import { Eye, Target, Sparkles, Users, Shield, MessageSquare, Check } from 'lucide-react';
 
 export default function About({ team = [] }) {
   const [selectedMember, setSelectedMember] = useState(null);

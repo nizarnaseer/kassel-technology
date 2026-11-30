@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Cpu, Zap, Activity, BookOpen, Layers, CheckCircle2, ChevronRight, AlertTriangle } from 'lucide-react';
+import { Cpu, Activity, BookOpen, Layers, CheckCircle2, ChevronRight, AlertTriangle } from 'lucide-react';
 
 export default function Services() {
   const [activeTab, setActiveTab] = useState(0);

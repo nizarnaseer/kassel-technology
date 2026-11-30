@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, Unlock, LogOut, FilePlus, Eye, Trash2, CheckCircle2, RotateCcw, AlertTriangle, FileText, Mail, BarChart3, Edit, Upload, Users, Sliders, Download } from 'lucide-react';
+import { Lock, Unlock, LogOut, FilePlus, Trash2, RotateCcw, AlertTriangle, FileText, Mail, BarChart3, Edit, Upload, Users, Sliders, Download } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 
 export default function Admin({

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Cpu, User, Settings, LogOut } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 export default function Header() {
@@ -38,10 +38,6 @@ export default function Header() {
   const handleLinkClick = (e, sectionId) => {
     e.preventDefault();
     handleNavClick(sectionId);
-  };
-
-  const activeLinkStyle = (viewName) => {
-    return location.pathname === `/${viewName}` ? 'active' : '';
   };
 
   return (
