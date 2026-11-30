@@ -23,19 +23,27 @@ export default function ProjectDetail({ projects }) {
 
   if (projects.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050810]">
-        <div className="loader"></div>
-      </div>
+      <section className="page-status-section">
+        <div className="loader" aria-label="Loading project case study"></div>
+      </section>
     );
   }
 
   if (!project) {
     return (
-      <div className="section-padding container-custom text-center min-h-screen flex flex-col justify-center items-center">
-        <h2 className="section-title">Project Not Found</h2>
-        <p className="text-muted mt-4 mb-8">The case study you are looking for does not exist or has been removed.</p>
-        <button onClick={() => navigate('/')} className="btn-primary">Return Home</button>
-      </div>
+      <section className="page-status-section">
+        <div className="status-card glass-card animated">
+          <div className="status-icon-badge">
+            <AlertCircle size={36} className="text-amber" />
+          </div>
+          <span className="status-code-tag">CASE STUDY UNAVAILABLE</span>
+          <h1 className="status-heading">Project Not Found</h1>
+          <p className="status-description">The case study you are looking for does not exist or has been removed.</p>
+          <div className="status-actions">
+            <Link to="/" className="btn-primary">Return Home</Link>
+          </div>
+        </div>
+      </section>
     );
   }
 

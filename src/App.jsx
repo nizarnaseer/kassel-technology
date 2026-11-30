@@ -1,10 +1,13 @@
 import React, { useState, useEffect, lazy, Suspense, useRef } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './components/Home';
 import ProjectDetail from './components/ProjectDetail';
+import NotFound from './components/NotFound';
+import LegalPage from './components/LegalPage';
+import ErrorBoundary from './components/ErrorBoundary';
 const Admin = lazy(() => import('./components/Admin'));
 import { initialProjects } from './data/initialProjects';
 import QuickInquire from './components/QuickInquire';
@@ -12,7 +15,8 @@ import { initialTeam } from './data/initialTeam';
 import { isFirebaseEnabled } from './services/config';
 import slugify from 'slugify';
 
-export default function App() {
+function AppContent() {
+  const navigate = useNavigate();
   const [projects, setProjects] = useState([]);
   const [messages, setMessages] = useState([]);
   const [team, setTeam] = useState([]);
@@ -203,11 +207,10 @@ export default function App() {
 
   // View & URL history synchronizer
   const handleViewChange = (view) => {
-    setCurrentView(view);
     if (view === 'admin') {
-      window.history.pushState({}, '', '/admin');
+      navigate('/admin');
     } else {
-      window.history.pushState({}, '', '/');
+      navigate('/');
     }
   };
 
@@ -390,8 +393,6 @@ export default function App() {
   };
 
   return (
-    <HelmetProvider>
-      <Router>
         <div className="app-root-container">
           <div className="grid-bg-overlay"></div>
           <div className="cyber-scanner"></div>
@@ -411,8 +412,10 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home team={team} projects={projects} addMessage={addMessage} />} />
               <Route path="/projects/:slug" element={<ProjectDetail projects={projects} />} />
+              <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
+              <Route path="/terms" element={<LegalPage type="terms" />} />
               <Route path="/admin" element={
-                <Suspense fallback={<div className="min-h-screen flex items-center justify-center pt-20"><div className="loader"></div></div>}>
+                <Suspense fallback={<section className="page-status-section"><div className="loader" aria-label="Loading console"></div></section>}>
                   <Admin 
                     isLoggedIn={isLoggedIn} 
                     handleLogin={handleLogin}
@@ -436,6 +439,7 @@ export default function App() {
                   />
                 </Suspense>
               } />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
 
@@ -448,7 +452,7 @@ export default function App() {
           {/* Real-time Holographic Toast Alert */}
           {activeToast && (
             <div className="toast-notification glass-card" onClick={() => { 
-              setCurrentView('admin'); 
+              navigate('/admin'); 
               setAdminActiveTab('inbox');
               const msg = messages.find(m => m.id === activeToast.id);
               if (msg) {
@@ -579,7 +583,17 @@ export default function App() {
         }
       `}</style>
         </div>
-      </Router>
+  );
+}
+
+export default function App() {
+  return (
+    <HelmetProvider>
+      <ErrorBoundary>
+        <Router>
+          <AppContent />
+        </Router>
+      </ErrorBoundary>
     </HelmetProvider>
   );
 }

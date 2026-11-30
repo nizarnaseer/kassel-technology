@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Landmark, Clock, Send, CheckCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const CONTACT_COOLDOWN_MS = 60 * 1000;
+const LAST_SUBMIT_KEY = 'kassel_contact_last_submit';
 
 export default function Contact({ addMessage }) {
   const [formData, setFormData] = useState({
@@ -8,10 +12,13 @@ export default function Contact({ addMessage }) {
     email: '',
     phone: '',
     subject: 'General Inquiry',
-    message: ''
+    message: '',
+    website: '' // Honeypot field for automated bots
   });
 
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const validate = () => {
@@ -22,8 +29,17 @@ export default function Contact({ addMessage }) {
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = 'Invalid email address';
     }
-    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
-    if (!formData.message.trim()) newErrors.message = 'Message is required';
+    const phoneDigits = formData.phone.replace(/\D/g, '');
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Phone number is required';
+    } else if (phoneDigits.length < 8) {
+      newErrors.phone = 'Enter a valid phone or WhatsApp number (min 8 digits)';
+    }
+    if (!formData.message.trim()) {
+      newErrors.message = 'Message is required';
+    } else if (formData.message.trim().length < 10) {
+      newErrors.message = 'Please provide at least a short description (min 10 characters)';
+    }
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -35,51 +51,82 @@ export default function Contact({ addMessage }) {
     if (errors[name]) {
       setErrors({ ...errors, [name]: null });
     }
+    if (submitError) setSubmitError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (validate()) {
-      // 1. Submit to Formspree via AJAX
-      fetch('https://formspree.io/f/mjgqwear', {
+    if (isSubmitting) return;
+
+    // Silent bot trap
+    if (formData.website.trim() !== '') {
+      setIsSubmitted(true);
+      return;
+    }
+
+    // Simple client-side rate limiting
+    const lastSubmit = Number(sessionStorage.getItem(LAST_SUBMIT_KEY) || '0');
+    const remainingSec = Math.ceil((CONTACT_COOLDOWN_MS - (Date.now() - lastSubmit)) / 1000);
+    if (lastSubmit && remainingSec > 0) {
+      setSubmitError(`Please wait ${remainingSec} seconds before sending another inquiry.`);
+      return;
+    }
+
+    if (!validate()) return;
+
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    const { website: _ignoredHoneypot, ...payload } = formData;
+    let formspreeOk = false;
+
+    try {
+      const response = await fetch('https://formspree.io/f/mjgqwear', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(formData)
-      })
-      .then(response => {
-        if (response.ok) {
-          console.log('Formspree submission successful');
-        } else {
-          console.error('Formspree submission failed');
-        }
-      })
-      .catch(error => console.error('Formspree error:', error));
+        body: JSON.stringify(payload)
+      });
+      formspreeOk = response.ok;
+    } catch (error) {
+      console.error('Formspree error:', error);
+    }
 
-      // 2. Local Backup logging
+    if (!formspreeOk) {
+      setIsSubmitting(false);
+      setSubmitError(
+        'We could not deliver your inquiry due to a network or mail server issue. Please try again or contact us directly via WhatsApp (+60 14-400 3060).'
+      );
+      return;
+    }
+
+    try {
       const newMessage = {
         id: 'msg-' + Date.now(),
-        ...formData,
+        ...payload,
         date: new Date().toISOString(),
         read: false
       };
-      
-      addMessage(newMessage);
-
-      // Reset form
-      setFormData({
-        name: '',
-        company: '',
-        email: '',
-        phone: '',
-        subject: 'General Inquiry',
-        message: ''
-      });
-      setIsSubmitted(true);
-      setTimeout(() => setIsSubmitted(false), 5000);
+      await addMessage(newMessage);
+    } catch (dbErr) {
+      console.error('Backup inquiry log failed:', dbErr);
     }
+
+    sessionStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+    setFormData({
+      name: '',
+      company: '',
+      email: '',
+      phone: '',
+      subject: 'General Inquiry',
+      message: '',
+      website: ''
+    });
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+    setTimeout(() => setIsSubmitted(false), 6000);
   };
 
   return (
@@ -174,7 +221,27 @@ export default function Contact({ addMessage }) {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="contact-form">
+            <form onSubmit={handleSubmit} className="contact-form" noValidate>
+              {/* Invisible honeypot field to trap automated spam bots */}
+              <div className="hp-field" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  type="text"
+                  id="contact-website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={handleChange}
+                />
+              </div>
+
+              {submitError && (
+                <div className="submit-error-banner" role="alert">
+                  <AlertCircle size={18} />
+                  <span>{submitError}</span>
+                </div>
+              )}
               
               <div className="form-row-2">
                 <div className="form-group">
@@ -266,10 +333,24 @@ export default function Contact({ addMessage }) {
                 {errors.message && <span className="error-text">{errors.message}</span>}
               </div>
 
-              <button type="submit" className="btn-primary btn-submit-form">
-                <span>Send Message</span>
-                <Send size={16} />
+              <button type="submit" className="btn-primary btn-submit-form" disabled={isSubmitting}>
+                {isSubmitting ? (
+                  <>
+                    <Loader2 size={16} className="spin-icon" />
+                    <span>Sending Inquiry...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send size={16} />
+                  </>
+                )}
               </button>
+
+              <p className="form-pdpa-note">
+                By submitting this form, you agree to our{' '}
+                <Link to="/privacy-policy">Privacy Policy (PDPA)</Link>.
+              </p>
 
             </form>
           )}
@@ -484,6 +565,56 @@ export default function Contact({ addMessage }) {
           margin-top: 1rem;
           align-self: flex-start;
           width: auto;
+        }
+
+        .btn-submit-form:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+          transform: none;
+        }
+
+        .hp-field {
+          position: absolute;
+          left: -9999px;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .submit-error-banner {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.65rem;
+          padding: 0.85rem 1rem;
+          margin-bottom: 1rem;
+          border-radius: 6px;
+          background: rgba(239, 68, 68, 0.1);
+          border: 1px solid rgba(239, 68, 68, 0.4);
+          color: #fca5a5;
+          font-size: 0.85rem;
+          line-height: 1.5;
+        }
+
+        .submit-error-banner svg {
+          flex-shrink: 0;
+          margin-top: 2px;
+          color: #ef4444;
+        }
+
+        .form-pdpa-note {
+          margin-top: 0.65rem;
+          font-size: 0.75rem;
+          color: var(--text-muted);
+        }
+
+        .form-pdpa-note a {
+          color: var(--accent-cyan);
+        }
+
+        .form-pdpa-note a:hover {
+          text-decoration: underline;
         }
 
         .error-border {

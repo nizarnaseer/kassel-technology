@@ -24,6 +24,15 @@ export default function QuickInquire({ addMessage, isToastActive }) {
     }
   }, [chatLog, isOpen, step]);
 
+  const QUICK_COOLDOWN_MS = 60 * 1000;
+  const QUICK_LAST_SUBMIT_KEY = 'kassel_quick_inquire_last_submit';
+
+  const isValidContact = (val) => {
+    const isEmail = /\S+@\S+\.\S+/.test(val);
+    const digits = val.replace(/\D/g, '');
+    return isEmail || digits.length >= 8;
+  };
+
   const handleSend = (e) => {
     if (e) e.preventDefault();
     const cleanVal = inputValue.trim();
@@ -40,10 +49,17 @@ export default function QuickInquire({ addMessage, isToastActive }) {
       setChatLog(prev => [
         ...prev,
         { sender: 'bot', text: `System acknowledged, operator ${cleanVal}.` },
-        { sender: 'bot', text: 'Please enter your phone number or email address.' }
+        { sender: 'bot', text: 'Please enter your phone number (min 8 digits) or email address.' }
       ]);
       setStep(1);
     } else if (step === 1) {
+      if (!isValidContact(cleanVal)) {
+        setChatLog(prev => [
+          ...prev,
+          { sender: 'bot', text: '[ERR] Invalid contact format. Please enter a valid phone number (e.g. +60144003060) or email address.' }
+        ]);
+        return;
+      }
       setFormData(prev => ({ ...prev, contact: cleanVal }));
       setChatLog(prev => [
         ...prev,
@@ -52,6 +68,16 @@ export default function QuickInquire({ addMessage, isToastActive }) {
       ]);
       setStep(2);
     } else if (step === 3) {
+      const lastSubmit = Number(sessionStorage.getItem(QUICK_LAST_SUBMIT_KEY) || '0');
+      const remainingSec = Math.ceil((QUICK_COOLDOWN_MS - (Date.now() - lastSubmit)) / 1000);
+      if (lastSubmit && remainingSec > 0) {
+        setChatLog(prev => [
+          ...prev,
+          { sender: 'bot', text: `[RATE LIMIT] Please wait ${remainingSec}s before sending another transmission, or call +60 14-400 3060 directly.` }
+        ]);
+        return;
+      }
+
       const finalMsg = cleanVal;
       setFormData(prev => ({ ...prev, message: finalMsg }));
 
@@ -68,6 +94,7 @@ export default function QuickInquire({ addMessage, isToastActive }) {
         read: false
       };
 
+      sessionStorage.setItem(QUICK_LAST_SUBMIT_KEY, String(Date.now()));
       addMessage(newInquiry);
 
       setChatLog(prev => [

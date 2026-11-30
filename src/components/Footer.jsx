@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, Phone, Mail, MapPin } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 export default function Footer() {
   const navigate = useNavigate();
@@ -105,6 +105,10 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Kassel Technology. All rights reserved.
           </p>
           <div className="footer-legal-links">
+            <Link to="/privacy-policy" className="footer-legal-link">Privacy Policy (PDPA)</Link>
+            <span className="footer-legal-sep">•</span>
+            <Link to="/terms" className="footer-legal-link">Terms &amp; Conditions</Link>
+            <span className="footer-legal-sep">•</span>
             <span className="footer-motto">Your Best Automation Partner</span>
           </div>
         </div>
@@ -300,6 +304,30 @@ export default function Footer() {
         .footer-copyright {
           font-size: 0.8rem;
           color: var(--text-muted);
+        }
+
+        .footer-legal-links {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0.75rem;
+        }
+
+        .footer-legal-link {
+          font-size: 0.8rem;
+          color: var(--text-secondary);
+          transition: var(--transition-smooth);
+        }
+
+        .footer-legal-link:hover {
+          color: var(--accent-cyan);
+          text-decoration: underline;
+        }
+
+        .footer-legal-sep {
+          color: var(--text-muted);
+          font-size: 0.75rem;
         }
 
         .footer-motto {

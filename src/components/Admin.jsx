@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, Unlock, LogOut, FilePlus, Eye, Trash2, CheckCircle2, RotateCcw, AlertTriangle, FileText, Mail, BarChart3, Edit, Upload, Users, Sliders } from 'lucide-react';
+import { Lock, Unlock, LogOut, FilePlus, Eye, Trash2, CheckCircle2, RotateCcw, AlertTriangle, FileText, Mail, BarChart3, Edit, Upload, Users, Sliders, Download } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 
 export default function Admin({
@@ -321,6 +321,61 @@ export default function Admin({
     if (!msg.read) {
       onMarkMessageRead(msg.id);
     }
+  };
+
+  const triggerDownload = (filename, content, mimeType) => {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportJsonBackup = () => {
+    const today = new Date().toISOString().split('T')[0];
+    const backup = {
+      exportedAt: new Date().toISOString(),
+      source: 'Kassel Technology Admin Console',
+      counts: {
+        projects: projects.length,
+        team: team.length,
+        messages: messages.length
+      },
+      projects,
+      team,
+      messages
+    };
+    triggerDownload(
+      `kassel-backup-${today}.json`,
+      JSON.stringify(backup, null, 2),
+      'application/json'
+    );
+  };
+
+  const handleExportMessagesCsv = () => {
+    const today = new Date().toISOString().split('T')[0];
+    const escapeCsv = (val) => {
+      const str = String(val ?? '').replace(/\r?\n/g, ' ');
+      return `"${str.replace(/"/g, '""')}"`;
+    };
+    const headers = ['ID', 'Date', 'Name', 'Company', 'Email', 'Phone', 'Subject', 'Status', 'Message'];
+    const rows = messages.map((m) => [
+      m.id,
+      m.date,
+      m.name,
+      m.company,
+      m.email,
+      m.phone,
+      m.subject,
+      m.read ? 'Read' : 'Unread',
+      m.message
+    ].map(escapeCsv).join(','));
+    const csv = [headers.join(','), ...rows].join('\n');
+    triggerDownload(`kassel-inquiries-${today}.csv`, csv, 'text/csv;charset=utf-8;');
   };
 
   // Login View
@@ -1149,6 +1204,36 @@ export default function Admin({
                       <span className="stat-val text-cyan">{unreadMessagesCount}</span>
                       <span className="stat-label">Unread Messages</span>
                     </div>
+                  </div>
+                </div>
+
+                {/* Database Backup & Export Widget */}
+                <div className="settings-widget glass-card">
+                  <div className="widget-alert-header">
+                    <Download className="text-cyan" size={24} />
+                    <h3 className="widget-title" style={{ marginBottom: 0 }}>Database Backup &amp; Export</h3>
+                  </div>
+                  <p className="widget-alert-desc">
+                    Download a local snapshot of your case studies, engineering team roster, and customer inquiries as JSON, or export your inquiry inbox as a spreadsheet-ready CSV file.
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+                    <button
+                      type="button"
+                      onClick={handleExportJsonBackup}
+                      className="btn-primary"
+                    >
+                      <Download size={16} />
+                      <span>Export Full Backup (JSON)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleExportMessagesCsv}
+                      className="btn-secondary"
+                      disabled={messages.length === 0}
+                    >
+                      <FileText size={16} />
+                      <span>Export Inquiries CSV ({messages.length})</span>
+                    </button>
                   </div>
                 </div>
 
