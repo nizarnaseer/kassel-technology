@@ -74,6 +74,7 @@ export default function ProjectDetail({ projects }) {
       <Helmet>
         <title>{project.title} | Case Study | Kassel Technology</title>
         <meta name="description" content={project.overview || project.description.substring(0, 150)} />
+        <link rel="canonical" href={`https://www.kasseltech.com/projects/${project.slug}`} />
         <script type="application/ld+json">
           {JSON.stringify(jsonLd)}
         </script>

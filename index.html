@@ -13,6 +13,7 @@
     
     <!-- SEO Optimization -->
     <link rel="canonical" href="https://www.kasseltech.com/" />
+    <link rel="ard" href="/.well-known/ard.json" />
     <title>Kassel Technology | PLC, Robotics & Automation Malaysia</title>
     <meta name="google-site-verification" content="SaaLwksm448Rrqk8zqtZyul0F8kLUMs8JtiEZP7ZUrI" />
     <meta name="description" content="Best industrial automation company in Malaysia. Trusted PLC, robotics & SCADA system integrators, control panel wiring & 24/7 breakdown support." />
@@ -201,14 +202,11 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    </noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root">
-      <!-- SEO Pre-render Shell to reduce FCP and LCP to under 1.0s -->
+      <!-- SEO Pre-render Shell matched with React Hero layout to eliminate Cumulative Layout Shift (CLS) -->
       <div class="app-root-container">
         <header class="header">
           <div class="header-container">
@@ -227,18 +225,62 @@
           <section class="hero-section">
             <div class="hero-container">
               <div class="hero-content">
-                <span class="cyber-badge">&gt;&gt; PLC, Robotics &amp; SCADA System Integrators</span>
-                <h1 class="hero-title">Your Trusted Industrial Automation &amp; SCADA Partner in Malaysia</h1>
-                <p class="hero-desc">Recognized among the best industrial automation companies in Malaysia. We deliver state-of-the-art PLC, robotics &amp; HMI system integration, SCADA programming, custom electrical panels, and 24/7 breakdown troubleshooting.</p>
-                <nav aria-label="Featured Case Studies" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem;">
-                  <a href="/projects/palletizing-machine-for-glass-jar-products">Palletizing Machine for Glass Jar Products</a>
-                  <a href="/projects/compactor-machine-for-paper-waste">Compactor Machine for Paper Waste</a>
-                  <a href="/projects/pump-house-automation-system-rumah-pump">Pump House Automation System (Rumah Pump)</a>
-                  <a href="/projects/modbus-protocol-gateway-prolink-23">Modbus Protocol Gateway (Prolink 23)</a>
-                </nav>
+                <div class="hero-badge">
+                  <span class="badge-dot"></span>
+                  <span class="badge-text">Pioneering Industrial IR 4.0 in Malaysia</span>
+                </div>
+                <h1 class="hero-title">
+                  Your Trusted <br />
+                  <span class="glow-text-cyan">Industrial Automation</span> <br />
+                  &amp; SCADA Partner
+                </h1>
+                <p class="hero-description">
+                  Recognized among the best industrial automation companies in Malaysia, Kassel Technology delivers state-of-the-art integrated automation and control solutions. As trusted PLC, robotics, and SCADA system integrators, we specialize in high-efficiency PLC &amp; HMI programming, custom control panels, and 24/7 breakdown troubleshooting.
+                </p>
+                <div class="hero-details-row">
+                  <div class="hero-detail-item">
+                    <span>Registered Company (003252852-K)</span>
+                  </div>
+                  <div class="hero-detail-item">
+                    <span>Est. 2021 in Malaysia</span>
+                  </div>
+                </div>
+                <div class="hero-cta-group">
+                  <a href="/#projects" class="btn-primary"><span>View Past Projects</span></a>
+                  <a href="/#contact" class="btn-secondary"><span>Request Callback</span></a>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <div class="visual-card-wrapper">
+                  <div class="visual-card glass-card">
+                    <div class="card-header-bar">
+                      <span class="dot red"></span>
+                      <span class="dot yellow"></span>
+                      <span class="dot green"></span>
+                      <span class="terminal-title">kassel-tech-console.sh</span>
+                    </div>
+                    <div class="terminal-body">
+                      <p class="term-line cmd">kasseltech --status</p>
+                      <p class="term-line output text-muted">[System Integrator Startup: Active since 2021]</p>
+                      <p class="term-line output"><span class="term-label">Location:</span> Ampang, Selangor, Malaysia</p>
+                      <p class="term-line output"><span class="term-label">Platforms:</span> Siemens S7, Allen Bradley, Omron, Mitsubishi</p>
+                      <p class="term-line output"><span class="term-label">Status:</span> <span class="term-badge success">READY FOR INTEGRATION</span></p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
+          <!-- Semantic Internal Links for Search Crawlers -->
+          <nav aria-label="Featured Case Studies" style="max-width: 1300px; margin: 0 auto; padding: 1rem 2rem; display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem;">
+            <a href="/projects/palletizing-machine-for-glass-jar-products" style="color: var(--text-muted);">Palletizing Machine for Glass Jar Products</a>
+            <span style="color: var(--border-color);">&bull;</span>
+            <a href="/projects/compactor-machine-for-paper-waste" style="color: var(--text-muted);">Compactor Machine for Paper Waste</a>
+            <span style="color: var(--border-color);">&bull;</span>
+            <a href="/projects/pump-house-automation-system-rumah-pump" style="color: var(--text-muted);">Pump House Automation System (Rumah Pump)</a>
+            <span style="color: var(--border-color);">&bull;</span>
+            <a href="/projects/modbus-protocol-gateway-prolink-23" style="color: var(--text-muted);">Modbus Protocol Gateway (Prolink 23)</a>
+          </nav>
         </main>
       </div>
     </div>

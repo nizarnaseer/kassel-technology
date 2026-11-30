@@ -295,7 +295,7 @@ export default function Footer() {
         .footer-bottom-container {
           max-width: 1300px;
           margin: 0 auto;
-          padding: 0 2rem;
+          padding: 0 140px 0 2rem;
           display: flex;
           justify-content: space-between;
           align-items: center;

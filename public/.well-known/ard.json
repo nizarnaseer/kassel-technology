@@ -1,0 +1,30 @@
+{
+  "specVersion": "0.91",
+  "entries": [
+    {
+      "identifier": "urn:air:kasseltech.com:agent:knowledge-catalog",
+      "displayName": "Kassel Technology Industrial Automation & System Integration Knowledge",
+      "type": "text/markdown",
+      "url": "https://www.kasseltech.com/llms.txt",
+      "description": "Structured AI knowledge catalog of Kassel Technology capabilities, PLC retrofits, robotics, SCADA systems, project case studies, and engineering coverage in Malaysia.",
+      "representativeQueries": [
+        "best industrial automation companies in Malaysia PLC robotics system integrators",
+        "industrial automation and SCADA system integrators Selangor Malaysia",
+        "PLC retrofitting and control panel wiring Malaysia",
+        "robotic palletizing and packaging system integrator Malaysia",
+        "24/7 machine breakdown and troubleshooting support Malaysia"
+      ]
+    },
+    {
+      "identifier": "urn:air:kasseltech.com:agent:sitemap",
+      "displayName": "Kassel Technology Sitemap & Project Endpoints",
+      "type": "application/xml",
+      "url": "https://www.kasseltech.com/sitemap.xml",
+      "description": "XML sitemap of verified URLs including case studies and compliance policies for Kassel Technology.",
+      "representativeQueries": [
+        "Kassel Technology project case studies",
+        "Kassel Technology sitemap endpoints"
+      ]
+    }
+  ]
+}
