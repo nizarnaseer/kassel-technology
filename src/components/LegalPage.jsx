@@ -25,7 +25,7 @@ const LEGAL_CONTENT = {
       {
         heading: '2. How We Use Your Information',
         items: [
-          'To respond to engineering inquiries, prepare project quotations, schedule site visits, or dispatch 24/7 emergency breakdown troubleshooting support.',
+          'To respond to engineering inquiries, prepare project quotations, schedule site visits, or dispatch emergency breakdown troubleshooting support.',
           'We do NOT sell, rent, or trade your contact details or plant technical specifications to third-party marketers.'
         ]
       },
@@ -64,7 +64,7 @@ const LEGAL_CONTENT = {
         ]
       },
       {
-        heading: '2. 24/7 Emergency Breakdown Support',
+        heading: '2. Emergency Breakdown Support',
         items: [
           'On-site mobilization and response times depend on factory location, technician availability, and site safety/permit-to-work clearance.',
           'For urgent plant stoppages, please call our hotline directly at +60 14-400 3060 rather than relying solely on web forms.'

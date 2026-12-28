@@ -44,7 +44,7 @@ export default function Services() {
       title: "Breakdown & Troubleshooting",
       subtitle: "Emergency Diagnostics & Maintenance",
       icon: <Activity size={28} />,
-      badge: "24/7 Rapid Response",
+      badge: "Rapid Response",
       summary: "Comprehensive diagnostics and repair services to resolve mechanical, electrical, and software faults in industrial machinery.",
       details: [
         "Rapid response protocol to minimize production loss and equipment downtime.",
@@ -54,7 +54,7 @@ export default function Services() {
       platforms: [
         { brand: "Industries Served", models: "Manufacturing, Agriculture, Feed Mills, Food Processing, Logistics" },
         { brand: "Equipment Types", models: "Heavy machinery, packaging lines, conveyors, battery chargers, pump controllers" },
-        { brand: "Support Line", models: "24/7 Emergency helpline active across Selangor, with nationwide deployment including East Malaysia (Sabah & Sarawak)" }
+        { brand: "Support Line", models: "Breakdown support helpline active across Selangor, with nationwide deployment including East Malaysia (Sabah & Sarawak)" }
       ],
       emergencyAlert: true
     },
@@ -152,7 +152,7 @@ export default function Services() {
                             <AlertTriangle className="text-amber animate-pulse" size={24} />
                             <div>
                               <h5 className="alert-box-title text-amber">Emergency Helpline</h5>
-                              <p className="alert-box-desc">Call <strong>+6014-4003060</strong> for immediate breakdown deployment. Available 24/7.</p>
+                              <p className="alert-box-desc">Call <strong>+6014-4003060</strong> for rapid breakdown diagnostics and deployment.</p>
                             </div>
                           </div>
                         )}
@@ -209,7 +209,7 @@ export default function Services() {
                     <AlertTriangle className="text-amber animate-pulse" size={24} />
                     <div>
                       <h5 className="alert-box-title text-amber">Emergency Helpline</h5>
-                      <p className="alert-box-desc">Call <strong>+6014-4003060</strong> for immediate breakdown deployment. Available 24/7.</p>
+                      <p className="alert-box-desc">Call <strong>+6014-4003060</strong> for rapid breakdown diagnostics and deployment.</p>
                     </div>
                   </div>
                 )}

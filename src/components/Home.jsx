@@ -32,7 +32,7 @@ export default function Home({ team, projects, addMessage }) {
     <>
       <Helmet>
         <title>Kassel Technology | PLC, Robotics &amp; Automation Malaysia</title>
-        <meta name="description" content="Best industrial automation company in Malaysia. Trusted PLC, robotics &amp; SCADA system integrators, control panel wiring &amp; 24/7 breakdown support." />
+        <meta name="description" content="Best industrial automation company in Malaysia. Trusted PLC, robotics &amp; SCADA system integrators, control panel wiring &amp; breakdown support." />
         <link rel="canonical" href="https://www.kasseltech.com/" />
       </Helmet>
       <div className="scroll-reveal"><Hero /></div>

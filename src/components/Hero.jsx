@@ -176,7 +176,7 @@ export default function Hero({ setCurrentView: _setCurrentView }) {
           <p className="hero-description">
             Recognized among the best industrial automation companies in Malaysia, Kassel Technology delivers state-of-the-art integrated automation and control solutions. 
             As trusted PLC, robotics, and SCADA system integrators, we specialize in high-efficiency PLC & HMI programming, custom control panels, 
-            and 24/7 breakdown troubleshooting.
+            and industrial breakdown troubleshooting.
           </p>
 
           <div className="hero-details-row">
@@ -204,7 +204,7 @@ export default function Hero({ setCurrentView: _setCurrentView }) {
               rel="noopener noreferrer"
               className="btn-secondary"
             >
-              <span>WhatsApp 24/7</span>
+              <span>WhatsApp Support</span>
             </a>
           </div>
         </div>
@@ -256,8 +256,8 @@ export default function Hero({ setCurrentView: _setCurrentView }) {
               <div className="mini-widget-header">
                 <ShieldAlert className="text-amber animate-pulse" size={20} />
                 <div>
-                  <span className="widget-label">Emergency Support</span>
-                  <span className="widget-val text-amber">Active (24/7)</span>
+                  <span className="widget-label">Breakdown Support</span>
+                  <span className="widget-val text-amber">Active Nationwide</span>
                 </div>
               </div>
             </div>

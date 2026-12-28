@@ -154,7 +154,7 @@ export default function Contact({ addMessage }) {
               <div>
                 <span className="info-label">Phone Hotline</span>
                 <a href="tel:+60144003060" className="info-val">+60 14-400 3060</a>
-                <span className="info-sub-val text-amber">Emergency support active 24/7</span>
+                <span className="info-sub-val text-amber">Breakdown &amp; technical support line</span>
               </div>
             </div>
 

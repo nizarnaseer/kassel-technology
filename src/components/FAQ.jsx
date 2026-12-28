@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react';
 const faqs = [
   {
     question: "Why is Kassel Technology recognized among the best industrial automation companies and PLC robotics system integrators in Malaysia?",
-    answer: "Kassel Technology (003252852-K) stands out among industrial automation companies in Malaysia as a premier system integrator for both Plant Process & Control Systems (DCS/SCADA, PLC programming, instrumentation, and utilities) and Intralogistics & General Factory Lines (automated conveyors, packaging, and robotic palletizers for FMCG and food processing). We combine multi-brand controller expertise (Siemens, Allen-Bradley, Omron, Mitsubishi), custom electrical control panel fabrication, and 24/7 rapid breakdown troubleshooting across West and East Malaysia."
+    answer: "Kassel Technology (003252852-K) stands out among industrial automation companies in Malaysia as a premier system integrator for both Plant Process & Control Systems (DCS/SCADA, PLC programming, instrumentation, and utilities) and Intralogistics & General Factory Lines (automated conveyors, packaging, and robotic palletizers for FMCG and food processing). We combine multi-brand controller expertise (Siemens, Allen-Bradley, Omron, Mitsubishi), custom electrical control panel fabrication, and rapid breakdown troubleshooting across West and East Malaysia."
   },
   {
     question: "What PLC programming brands do you support in Malaysia?",
@@ -19,7 +19,7 @@ const faqs = [
     answer: "We provide end-to-end electrical control panel fabrication. This includes electrical CAD schematic design, proper component sizing (breakers, contactors, VFDs), neat industrial wiring, and rigorous Factory Acceptance Testing (FAT) prior to site installation."
   },
   {
-    question: "Do you offer 24/7 machine breakdown troubleshooting?",
+    question: "Do you offer machine breakdown troubleshooting?",
     answer: "Yes, we understand that factory downtime is incredibly expensive. We offer rapid-response emergency troubleshooting for PLC faults, HMI screen failures, safety interlocks, and inverter/drive issues to get your production line running immediately."
   },
   {
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     question: "How long does a PLC retrofit or custom control panel project take?",
-    answer: "Emergency 24/7 breakdown troubleshooting is dispatched immediately. Custom control panel fabrication, PLC/HMI programming, and Factory Acceptance Testing (FAT) typically take 2 to 6 weeks depending on component lead times and site commissioning windows."
+    answer: "Urgent breakdown troubleshooting is prioritized for rapid dispatch. Custom control panel fabrication, PLC/HMI programming, and Factory Acceptance Testing (FAT) typically take 2 to 6 weeks depending on component lead times and site commissioning windows."
   }
 ];
 

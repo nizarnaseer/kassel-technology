@@ -48,7 +48,7 @@ export default function NotFound() {
             </a>
             <a href="tel:+60144003060" className="btn-secondary">
               <PhoneCall size={16} />
-              <span>24/7 Support</span>
+              <span>Contact Support</span>
             </a>
           </div>
         </div>
