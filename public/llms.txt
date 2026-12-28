@@ -36,5 +36,7 @@
 
 ## Contact & 24/7 Emergency Support
 - **Website**: [https://www.kasseltech.com](https://www.kasseltech.com)
-- **Phone / WhatsApp (24/7 Helpline)**: +6014-4003060
-- **Headquarters**: Ampang, 68000 Selangor, Malaysia
+- **Email**: kasseltechnology@gmail.com
+- **Phone / WhatsApp (24/7 Helpline)**: +60 14-400 3060
+- **Headquarters**: No.26, Ground Level, Putri Park Plaza, Jalan 28, Taman Putra, 68000 Ampang, Selangor, Malaysia
+- **Typical Project Lead Time**: Same-day dispatch for 24/7 breakdowns; 2–6 weeks for custom PLC retrofits, SCADA, and control panels including Factory Acceptance Testing (FAT).

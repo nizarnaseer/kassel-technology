@@ -21,6 +21,14 @@ const faqs = [
   {
     question: "Do you offer 24/7 machine breakdown troubleshooting?",
     answer: "Yes, we understand that factory downtime is incredibly expensive. We offer rapid-response emergency troubleshooting for PLC faults, HMI screen failures, safety interlocks, and inverter/drive issues to get your production line running immediately."
+  },
+  {
+    question: "How much does PLC programming, panel wiring, or industrial automation cost in Malaysia?",
+    answer: "Project pricing depends on machine complexity, PLC/SCADA brand, and hardware scope. Machine-scale PLC retrofits and custom control panel upgrades typically range from RM15,000 to RM50,000, while factory-scale SCADA, robotic palletizing, and turnkey automation lines range from RM50,000 to RM300,000+."
+  },
+  {
+    question: "How long does a PLC retrofit or custom control panel project take?",
+    answer: "Emergency 24/7 breakdown troubleshooting is dispatched immediately. Custom control panel fabrication, PLC/HMI programming, and Factory Acceptance Testing (FAT) typically take 2 to 6 weeks depending on component lead times and site commissioning windows."
   }
 ];
 
@@ -36,7 +44,7 @@ export default function FAQ() {
       <div className="container-custom relative z-10">
         <div className="faq-header scroll-reveal">
           <span className="cyber-badge mb-4">&gt;&gt; Knowledge Base</span>
-          <h2 className="section-title">Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Questions</span></h2>
+          <h2 className="section-title">Frequently Asked <span className="glow-text-cyan">Questions</span></h2>
           <p className="faq-subtitle">
             Common inquiries about our industrial automation, PLC, and engineering services.
           </p>
@@ -54,6 +62,7 @@ export default function FAQ() {
                 <button 
                   className="faq-button"
                   onClick={() => toggleFaq(index)}
+                  aria-expanded={isOpen}
                 >
                   <h3>{faq.question}</h3>
                   <ChevronDown 

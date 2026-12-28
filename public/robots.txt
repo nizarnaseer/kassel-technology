@@ -23,4 +23,10 @@ Allow: /
 User-agent: bingbot
 Allow: /
 
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://www.kasseltech.com/sitemap.xml

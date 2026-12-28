@@ -198,6 +198,14 @@ export default function Hero({ setCurrentView: _setCurrentView }) {
             <button onClick={() => handleScrollTo('contact')} className="btn-secondary">
               <span>Request Callback</span>
             </button>
+            <a
+              href="https://wa.me/60144003060?text=Hi%20Kassel%20Technology,%20I%20need%20industrial%20automation%20support."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <span>WhatsApp 24/7</span>
+            </a>
           </div>
         </div>
 
