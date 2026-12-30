@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { initialProjects } from '../src/data/initialProjects.js';
+import { servicePages } from '../src/data/servicePages.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,6 +34,16 @@ let sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.3</priority>
   </url>
 `;
+
+// Inject Dedicated Service Landing Pages
+servicePages.forEach(service => {
+  sitemapContent += `  <url>
+    <loc>${BASE_URL}/services/${service.slug}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>\n`;
+});
 
 // Inject Dynamic Project Routes
 initialProjects.forEach(project => {

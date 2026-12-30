@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Terminal, CornerDownLeft } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 export default function QuickInquire({ addMessage, isToastActive }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -120,6 +121,7 @@ export default function QuickInquire({ addMessage, isToastActive }) {
       }
 
       sessionStorage.setItem(QUICK_LAST_SUBMIT_KEY, String(Date.now()));
+      trackEvent('generate_lead', { source: 'quick_link', subject: newInquiry.subject });
       try {
         await addMessage(newInquiry);
       } catch (dbErr) {

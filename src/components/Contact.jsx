@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { trackEvent } from '../utils/analytics';
 
 const CONTACT_COOLDOWN_MS = 60 * 1000;
 const LAST_SUBMIT_KEY = 'kassel_contact_last_submit';
 
-export default function Contact({ addMessage }) {
+export default function Contact({ addMessage, prefill }) {
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -20,6 +21,18 @@ export default function Contact({ addMessage }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (prefill) {
+      setFormData(prev => ({
+        ...prev,
+        subject: prefill.subject || prev.subject,
+        message: prefill.message || prev.message
+      }));
+      setIsSubmitted(false);
+      setSubmitError('');
+    }
+  }, [prefill]);
 
   const validate = () => {
     const newErrors = {};
@@ -115,6 +128,7 @@ export default function Contact({ addMessage }) {
     }
 
     sessionStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+    trackEvent('generate_lead', { source: 'contact_form', subject: payload.subject });
     setFormData({
       name: '',
       company: '',

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Cpu, Activity, BookOpen, Layers, CheckCircle2, ChevronRight, AlertTriangle } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
-export default function Services() {
+export default function Services({ onRequestQuote }) {
   const [activeTab, setActiveTab] = useState(0);
 
   const servicesData = [
@@ -10,6 +12,8 @@ export default function Services() {
       subtitle: "Systems Programming & Architecture",
       icon: <Cpu size={28} />,
       badge: "Industry 4.0 Core",
+      contactSubject: "PLC & SCADA Development",
+      serviceSlug: "plc-programming-malaysia",
       summary: "Custom logic design and visualizations using state-of-the-art platforms to automate processes, reduce downtime, and improve telemetry.",
       details: [
         "Specializes in PLC code structure that emphasizes flexibility, debugging speed, and modular expandability.",
@@ -28,6 +32,8 @@ export default function Services() {
       subtitle: "Custom Cabinet & Panel Fabrication",
       icon: <Layers size={28} />,
       badge: "Certified Assembly",
+      contactSubject: "Control Panel Wiring",
+      serviceSlug: "control-panel-wiring",
       summary: "Manufacturing and assembling high-durability electrical control panels, SPM machines control panels, and PLC/DCS cabinets.",
       details: [
         "Fabricated using high-grade components compliant with international electrical and safety standards.",
@@ -45,6 +51,8 @@ export default function Services() {
       subtitle: "Emergency Diagnostics & Maintenance",
       icon: <Activity size={28} />,
       badge: "Rapid Response",
+      contactSubject: "Emergency Breakdown Service",
+      serviceSlug: null,
       summary: "Comprehensive diagnostics and repair services to resolve mechanical, electrical, and software faults in industrial machinery.",
       details: [
         "Rapid response protocol to minimize production loss and equipment downtime.",
@@ -63,6 +71,8 @@ export default function Services() {
       subtitle: "Industrial PLC & HMI Courses",
       icon: <BookOpen size={28} />,
       badge: "Practical Oriented",
+      contactSubject: "Vocational Training",
+      serviceSlug: null,
       summary: "Comprehensive technical training courses designed to upskill technicians, engineers, and lecturers in PLC design and maintenance.",
       details: [
         "Syllabus focuses heavily on hands-on practical exercises using real PLC and HMI hardware kits.",
@@ -152,10 +162,44 @@ export default function Services() {
                             <AlertTriangle className="text-amber animate-pulse" size={24} />
                             <div>
                               <h5 className="alert-box-title text-amber">Emergency Helpline</h5>
-                              <p className="alert-box-desc">Call <strong>+6014-4003060</strong> for rapid breakdown diagnostics and deployment.</p>
+                              <p className="alert-box-desc">
+                                Call{' '}
+                                <a
+                                  href="tel:+60144003060"
+                                  style={{ color: 'var(--accent-amber)', fontWeight: 700, textDecoration: 'underline' }}
+                                  onClick={() => trackEvent('call_click', { source: 'services_mobile' })}
+                                >
+                                  +60 14-400 3060
+                                </a>{' '}
+                                for rapid breakdown diagnostics and deployment.
+                              </p>
                             </div>
                           </div>
                         )}
+
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.25rem' }}>
+                          <button
+                            type="button"
+                            className="btn-primary"
+                            onClick={() => {
+                              trackEvent('quote_cta_click', { source: 'services_mobile', service: service.title });
+                              if (onRequestQuote) {
+                                onRequestQuote({
+                                  subject: service.contactSubject,
+                                  message: `Hi Kassel Technology, I would like a quote for ${service.title}.`
+                                });
+                              }
+                            }}
+                          >
+                            <span>Request Quote</span>
+                            <ChevronRight size={15} />
+                          </button>
+                          {service.serviceSlug && (
+                            <Link to={`/services/${service.serviceSlug}`} className="btn-secondary">
+                              <span>Full Service Guide</span>
+                            </Link>
+                          )}
+                        </div>
                       </div>
 
                     </div>
@@ -209,10 +253,44 @@ export default function Services() {
                     <AlertTriangle className="text-amber animate-pulse" size={24} />
                     <div>
                       <h5 className="alert-box-title text-amber">Emergency Helpline</h5>
-                      <p className="alert-box-desc">Call <strong>+6014-4003060</strong> for rapid breakdown diagnostics and deployment.</p>
+                      <p className="alert-box-desc">
+                        Call{' '}
+                        <a
+                          href="tel:+60144003060"
+                          style={{ color: 'var(--accent-amber)', fontWeight: 700, textDecoration: 'underline' }}
+                          onClick={() => trackEvent('call_click', { source: 'services_desktop' })}
+                        >
+                          +60 14-400 3060
+                        </a>{' '}
+                        for rapid breakdown diagnostics and deployment.
+                      </p>
                     </div>
                   </div>
                 )}
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem' }}>
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => {
+                      trackEvent('quote_cta_click', { source: 'services_desktop', service: servicesData[activeTab].title });
+                      if (onRequestQuote) {
+                        onRequestQuote({
+                          subject: servicesData[activeTab].contactSubject,
+                          message: `Hi Kassel Technology, I would like a quote for ${servicesData[activeTab].title}.`
+                        });
+                      }
+                    }}
+                  >
+                    <span>Request Quote</span>
+                    <ChevronRight size={15} />
+                  </button>
+                  {servicesData[activeTab].serviceSlug && (
+                    <Link to={`/services/${servicesData[activeTab].serviceSlug}`} className="btn-secondary">
+                      <span>Full Service Guide</span>
+                    </Link>
+                  )}
+                </div>
               </div>
 
             </div>

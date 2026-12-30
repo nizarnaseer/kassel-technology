@@ -1,10 +1,11 @@
 import React, { useState, useEffect, lazy, Suspense, useRef } from 'react';
-import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './components/Home';
 import ProjectDetail from './components/ProjectDetail';
+import ServicePage from './components/ServicePage';
 import NotFound from './components/NotFound';
 import LegalPage from './components/LegalPage';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -13,10 +14,12 @@ import { initialProjects } from './data/initialProjects';
 import QuickInquire from './components/QuickInquire';
 import { initialTeam } from './data/initialTeam';
 import { isFirebaseEnabled } from './services/config';
+import { initAnalytics, trackPageView } from './utils/analytics';
 import slugify from 'slugify';
 
 function AppContent() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [projects, setProjects] = useState([]);
   const [messages, setMessages] = useState([]);
   const [team, setTeam] = useState([]);
@@ -25,6 +28,15 @@ function AppContent() {
   const [adminActiveTab, setAdminActiveTab] = useState('projects');
   const [adminActiveMessage, setAdminActiveMessage] = useState(null);
   const dbServiceRef = useRef(null);
+
+  // Initialize optional analytics & track route views
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    trackPageView(location.pathname);
+  }, [location.pathname]);
 
   // Login state session recovery
   useEffect(() => {
@@ -411,6 +423,7 @@ function AppContent() {
           <main className="main-content-layout">
             <Routes>
               <Route path="/" element={<Home team={team} projects={projects} addMessage={addMessage} />} />
+              <Route path="/services/:slug" element={<ServicePage />} />
               <Route path="/projects/:slug" element={<ProjectDetail projects={projects} />} />
               <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
               <Route path="/terms" element={<LegalPage type="terms" />} />
@@ -445,9 +458,9 @@ function AppContent() {
 
           <Footer />
 
-          <Routes>
-            <Route path="/" element={<QuickInquire addMessage={addMessage} isToastActive={!!activeToast} />} />
-          </Routes>
+          {location.pathname !== '/admin' && (
+            <QuickInquire addMessage={addMessage} isToastActive={!!activeToast} />
+          )}
 
           {/* Real-time Holographic Toast Alert */}
           {activeToast && (

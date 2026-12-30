@@ -16,8 +16,10 @@
 - **Supported PLC & SCADA Platforms**: Siemens (S7-300, S7-1200, S7-1500, TIA Portal, WinCC SCADA), Allen-Bradley (ControlLogix, CompactLogix, MicroLogix, Studio 5000), Omron (CJ1, CJ2, CP1H, Sysmac Studio), Mitsubishi (Q-Series, FX-Series, GX Works)
 
 ## Services
-- **PLC, Robotics, HMI & SCADA System Integration**: Custom PLC programming, robotics & automated machinery integration, legacy PLC migrations, and SCADA telemetry dashboards.
-- **Control Panel Wiring & Fabrication**: End-to-end electrical CAD schematic design, component sizing, MCC/PLC cabinet assembly, and Factory Acceptance Testing (FAT).
+- [PLC Programming & Retrofitting Malaysia](https://www.kasseltech.com/services/plc-programming-malaysia): Siemens, Allen-Bradley, Omron, and Mitsubishi PLC programming, legacy PLC migrations, and HMI modernization.
+- [SCADA & Industrial IoT (IIoT) System Integration](https://www.kasseltech.com/services/scada-iiot-integration): WinCC, Ignition SCADA, Modbus RTU/TCP telemetry dashboards, and pump house remote monitoring.
+- [Industrial Control Panel Design & Wiring](https://www.kasseltech.com/services/control-panel-wiring): End-to-end electrical CAD schematic design, component sizing, MCC/PLC cabinet assembly, and Factory Acceptance Testing (FAT).
+- [Robotic Palletizing & Packaging Line Automation](https://www.kasseltech.com/services/robotic-palletizing-packaging): Turnkey gantry/robotic palletizers, VFD conveyor lines, and packaging automation for F&B, FMCG, and manufacturing.
 - **Breakdown & Troubleshooting**: Rapid on-site diagnostics for PLC faults, HMI failures, VFD/inverter trips, sensor interlocks, and automated machinery downtime.
 - **Technical Trainings**: Hands-on industrial PLC and HMI programming courses for engineers, technicians, and universities (including UNITEN Mechatronics).
 

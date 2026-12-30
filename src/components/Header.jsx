@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { trackEvent } from '../utils/analytics';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -60,6 +61,16 @@ export default function Header() {
           <a href="/#services" onClick={(e) => handleLinkClick(e, 'services')} className="nav-link">Services</a>
           <a href="/#projects" onClick={(e) => handleLinkClick(e, 'projects')} className="nav-link">Projects</a>
           <a href="/#contact" onClick={(e) => handleLinkClick(e, 'contact')} className="nav-link">Contact</a>
+          <a
+            href="https://wa.me/60144003060?text=Hi%20Kassel%20Technology,%20I%20would%20like%20to%20inquire%20about%20automation%20services."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="header-whatsapp-pill"
+            onClick={() => trackEvent('whatsapp_click', { source: 'header_desktop' })}
+          >
+            <MessageCircle size={15} />
+            <span>WhatsApp</span>
+          </a>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -80,6 +91,20 @@ export default function Header() {
           <a href="/#services" onClick={(e) => handleLinkClick(e, 'services')} className="mobile-nav-link">Our Services</a>
           <a href="/#projects" onClick={(e) => handleLinkClick(e, 'projects')} className="mobile-nav-link">Projects</a>
           <a href="/#contact" onClick={(e) => handleLinkClick(e, 'contact')} className="mobile-nav-link">Contact</a>
+          <a
+            href="https://wa.me/60144003060?text=Hi%20Kassel%20Technology,%20I%20would%20like%20to%20inquire%20about%20automation%20services."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="header-whatsapp-pill"
+            style={{ width: 'fit-content', marginTop: '0.5rem' }}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              trackEvent('whatsapp_click', { source: 'header_mobile' });
+            }}
+          >
+            <MessageCircle size={16} />
+            <span>WhatsApp (+60 14-400 3060)</span>
+          </a>
         </div>
       </div>
 

@@ -606,6 +606,27 @@ button, input, textarea, select {
           width: 100%;
         }
 
+        .header-whatsapp-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.45rem 0.95rem;
+          border-radius: 999px;
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #25d366;
+          background: rgba(37, 211, 102, 0.08);
+          border: 1px solid rgba(37, 211, 102, 0.3);
+          transition: var(--transition-smooth);
+        }
+
+        .header-whatsapp-pill:hover {
+          background: rgba(37, 211, 102, 0.16);
+          border-color: #25d366;
+          box-shadow: 0 0 12px rgba(37, 211, 102, 0.25);
+          transform: translateY(-1px);
+        }
+
         .nav-divider {
           width: 1px;
           height: 20px;

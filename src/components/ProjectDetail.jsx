@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calendar, User, Cpu, ClipboardList, CheckCircle2, ChevronRight, AlertCircle, ChevronLeft } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 export default function ProjectDetail({ projects }) {
   const { slug } = useParams();
@@ -13,12 +14,25 @@ export default function ProjectDetail({ projects }) {
     window.scrollTo(0, 0);
   }, [slug]);
 
-  const handleContactClick = () => {
+  const handleBackToProjects = () => {
     navigate('/');
     setTimeout(() => {
-      const el = document.getElementById('contact');
+      const el = document.getElementById('projects');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }, 300);
+  };
+
+  const handleContactClick = () => {
+    if (!project) return;
+    trackEvent('quote_cta_click', { source: 'project_detail', project: project.slug });
+    navigate('/', {
+      state: {
+        prefill: {
+          subject: 'PLC & SCADA Development',
+          message: `Hi Kassel Technology, I would like to consult on a project similar to: ${project.title}.`
+        }
+      }
+    });
   };
 
   if (projects.length === 0) {
@@ -131,7 +145,7 @@ export default function ProjectDetail({ projects }) {
             <span style={{ color: 'var(--accent-cyan)' }}>{project.title}</span>
           </nav>
 
-          <button onClick={() => navigate('/')} className="btn-read-specs" style={{ marginBottom: '2rem', display: 'inline-flex', padding: '0.5rem 1rem', background: 'rgba(255, 255, 255, 0.05)', borderRadius: '20px', color: '#e2e8f0', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+          <button onClick={handleBackToProjects} className="btn-read-specs" style={{ marginBottom: '2rem', display: 'inline-flex', padding: '0.5rem 1rem', background: 'rgba(255, 255, 255, 0.05)', borderRadius: '20px', color: '#e2e8f0', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
             <ChevronLeft size={16} style={{ marginRight: '8px' }} />
             <span>Back to Projects</span>
           </button>
